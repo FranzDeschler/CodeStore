@@ -4,9 +4,9 @@ import cloud.codestore.core.api.UriFactory;
 import cloud.codestore.core.api.languages.LanguageCollectionResource;
 import cloud.codestore.core.api.snippets.SnippetCollectionResource;
 import cloud.codestore.core.api.tags.TagCollectionResource;
-import cloud.codestore.jsonapi.relationship.Relationship;
-import cloud.codestore.jsonapi.resource.ResourceObject;
 import com.fasterxml.jackson.annotation.JsonGetter;
+import dev.systemout.jsonapi.relationship.Relationship;
+import dev.systemout.jsonapi.resource.ResourceObject;
 
 /**
  * Represents the root resource of the {CodeStore} Core API.
@@ -51,6 +51,6 @@ class RootResource extends ResourceObject {
 
     @JsonGetter("tags")
     Relationship getTags() {
-        return new Relationship(TagCollectionResource.getLink());
+        return new Relationship(TagCollectionResource.createLink());
     }
 }

@@ -1,7 +1,7 @@
 package cloud.codestore.core.api.root;
 
-import cloud.codestore.jsonapi.document.JsonApiDocument;
-import cloud.codestore.jsonapi.document.JsonApiObject;
+import dev.systemout.jsonapi.document.JsonApiDocument;
+import dev.systemout.jsonapi.document.JsonApiObject;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

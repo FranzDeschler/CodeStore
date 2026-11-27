@@ -7,11 +7,11 @@ import cloud.codestore.core.api.ResourceMetaInfo;
 import cloud.codestore.core.api.UriFactory;
 import cloud.codestore.core.api.languages.LanguageResource;
 import cloud.codestore.core.api.tags.TagCollectionResource;
-import cloud.codestore.jsonapi.relationship.Relationship;
-import cloud.codestore.jsonapi.resource.ResourceObject;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import dev.systemout.jsonapi.relationship.Relationship;
+import dev.systemout.jsonapi.resource.ResourceObject;
 import org.springframework.http.HttpMethod;
 
 import javax.annotation.Nonnull;
@@ -34,7 +34,7 @@ public class SnippetResource extends ResourceObject {
 
     SnippetResource(@Nonnull Snippet snippet) {
         super(RESOURCE_TYPE, snippet.getId());
-        setSelfLink(getLink(getId()));
+        setSelfLink(createLink(getId()));
         setMeta(createPermissionsMetaInfo(snippet.getPermissions()));
 
         this.title = snippet.getTitle();
@@ -43,7 +43,7 @@ public class SnippetResource extends ResourceObject {
         this.created = snippet.getCreated();
         this.modified = snippet.getModified();
         this.language = new Relationship(LanguageResource.getLink(snippet.getLanguage()));
-        this.tags = new Relationship(TagCollectionResource.getLink(getId()));
+        this.tags = new Relationship(TagCollectionResource.createLink(getId()));
     }
 
     @JsonCreator
@@ -99,7 +99,7 @@ public class SnippetResource extends ResourceObject {
      * @param snippetId the id of a snippet.
      * @return the URI to the corresponding snippet resource.
      */
-    private String getLink(@Nonnull String snippetId) {
+    private String createLink(@Nonnull String snippetId) {
         return UriFactory.createUri(SnippetCollectionResource.PATH + "/" + snippetId);
     }
 
