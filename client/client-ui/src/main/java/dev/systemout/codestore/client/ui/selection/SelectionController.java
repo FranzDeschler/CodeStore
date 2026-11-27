@@ -1,0 +1,134 @@
+package dev.systemout.codestore.client.ui.selection;
+
+import cloud.codestore.client.ui.QuickFilterEvent;
+import dev.systemout.codestore.client.Injectable;
+import dev.systemout.codestore.client.ui.selection.filter.Filter;
+import dev.systemout.codestore.client.ui.selection.list.SnippetList;
+import dev.systemout.codestore.client.ui.selection.search.FullTextSearch;
+import dev.systemout.codestore.client.ui.selection.sort.Sort;
+import dev.systemout.codestore.client.usecases.listsnippets.FilterProperties;
+import dev.systemout.codestore.client.usecases.listsnippets.SortProperties;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.StringProperty;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.input.KeyCode;
+
+import javax.annotation.Nonnull;
+
+import static dev.systemout.codestore.client.usecases.listsnippets.SortProperties.SnippetProperty.RELEVANCE;
+
+/**
+ * The top most controller for handling the interaction between search, filter and sort components.
+ * This controller also handles the visibility of the sort and filter components.
+ */
+@Injectable
+public class SelectionController {
+    private static final String FILLED_FILTER_BUTTON_STYLE = "filled";
+
+    @FXML
+    private Button filterButton;
+    @FXML
+    private FullTextSearch searchController;
+    @FXML
+    private Filter filterController;
+    @FXML
+    private Sort sortController;
+    @FXML
+    private SnippetList snippetListController;
+
+    private StringProperty searchInputProperty;
+    private ObjectProperty<SortProperties> sortProperties;
+    private SortProperties previousSortProperties = new SortProperties();
+    private ObjectProperty<FilterProperties> filterProperties;
+    private boolean updateSnippetListEnabled = true;
+
+    /**
+     * @param selectedSnippetProperty a {@link StringProperty} that contains the URI if the currently selected code snippet.
+     */
+    public void setSelectedSnippetProperty(@Nonnull StringProperty selectedSnippetProperty) {
+        snippetListController.setSelectedSnippetProperty(selectedSnippetProperty);
+    }
+
+    public void reloadSnippets() {
+        if (updateSnippetListEnabled) {
+            snippetListController.update(searchInputProperty.get(), filterProperties.get(), sortProperties.get());
+        }
+    }
+
+    public void addFilter(QuickFilterEvent event) {
+        filterController.addFilter(event);
+    }
+
+    @FXML
+    private void initialize() {
+        searchInputProperty = searchController.inputProperty();
+        searchInputProperty.addListener((textField, oldValue, newValue) -> onSearch());
+
+        filterProperties = filterController.filterProperties();
+        filterProperties.addListener(((observable, oldValue, newValue) -> onFilter()));
+
+        sortProperties = sortController.sortProperties();
+        sortProperties.addListener(((observable, oldValue, newValue) -> onSort()));
+
+        searchController.registerKeyHandler(KeyCode.DOWN, snippetListController::selectNextSnippet);
+        searchController.registerKeyHandler(KeyCode.UP, snippetListController::selectPreviousSnippet);
+    }
+
+    @FXML
+    private void toggleFilter() {
+        sortController.hide();
+        filterController.toggle();
+    }
+
+    @FXML
+    private void toggleSort() {
+        filterController.hide();
+        sortController.toggle();
+    }
+
+    /**
+     * When the user enters a search term, the sorting is changed to relevance.
+     * When the search is cleared, the sorting is reset to the previous selection.
+     */
+    private void onSearch() {
+        try {
+            // Changing the sortProperties results in onSort() being called.
+            // So we need to ensure that updating the snippet list is only called once.
+            updateSnippetListEnabled = false;
+            if (searchInputProperty.get().isEmpty()) {
+                sortProperties.set(previousSortProperties);
+            } else {
+                sortProperties.set(new SortProperties(RELEVANCE, true));
+            }
+        } finally {
+            updateSnippetListEnabled = true;
+        }
+
+        reloadSnippets();
+    }
+
+    /**
+     * Updates the style filter-button depending on whether there are active filters or not.
+     */
+    private void onFilter() {
+        ObservableList<String> classes = filterButton.getStyleClass();
+        if (filterProperties.get().isEmpty()) {
+            classes.remove(FILLED_FILTER_BUTTON_STYLE);
+        } else if (!classes.contains(FILLED_FILTER_BUTTON_STYLE)) {
+            classes.add(FILLED_FILTER_BUTTON_STYLE);
+        }
+
+        reloadSnippets();
+    }
+
+    private void onSort() {
+        SortProperties sortProperties = this.sortProperties.get();
+        if (sortProperties.property() != RELEVANCE) {
+            previousSortProperties = sortProperties;
+        }
+
+        reloadSnippets();
+    }
+}

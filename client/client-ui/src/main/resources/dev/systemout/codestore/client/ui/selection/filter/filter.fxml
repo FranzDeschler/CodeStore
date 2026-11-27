@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import dev.systemout.codestore.client.ui.separator.Separator?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="dev.systemout.codestore.client.ui.selection.filter.Filter"
+      fx:id="filterPanel" stylesheets="@filter.css" styleClass="secondarySpacing">
+    <Separator/>
+    <HBox styleClass="secondarySpacing">
+        <VBox styleClass="secondarySpacing" HBox.hgrow="ALWAYS">
+            <HBox>
+                <Icon styleClass="tag"/>
+                <TextField fx:id="tagsInput" promptText="%filter.tags.placeholder" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <Separator/>
+            <HBox>
+                <Icon styleClass="language"/>
+                <ComboBox fx:id="languageSelection" onAction="#filterChanged"/>
+            </HBox>
+        </VBox>
+        <IconButton fx:id="clearFilter" onAction="#clearFilter">
+            <tooltip>
+                <Tooltip text="%filter.clear.tooltip" />
+            </tooltip>
+        </IconButton>
+    </HBox>
+</VBox>

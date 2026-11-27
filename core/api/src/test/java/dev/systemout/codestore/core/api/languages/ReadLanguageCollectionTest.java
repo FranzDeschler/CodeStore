@@ -1,0 +1,42 @@
+package dev.systemout.codestore.core.api.languages;
+
+import dev.systemout.codestore.core.Language;
+import dev.systemout.codestore.core.api.AbstractControllerTest;
+import dev.systemout.codestore.core.usecases.listlanguages.ListLanguages;
+import dev.systemout.jsonapi.document.JsonApiDocument;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+
+import java.util.List;
+
+import static org.hamcrest.core.Every.everyItem;
+import static org.hamcrest.core.Is.is;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@WebMvcTest(ReadLanguageCollectionController.class)
+@Import(ReadLanguageCollectionController.class)
+@DisplayName("GET /languages")
+class ReadLanguageCollectionTest extends AbstractControllerTest {
+    @MockitoBean
+    private ListLanguages listLanguagesUseCase;
+
+    @Test
+    @DisplayName("returns all available programming languages")
+    void returnLanguageCollection() throws Exception {
+        when(listLanguagesUseCase.list()).thenReturn(List.of(Language.JAVA, Language.HTML, Language.PYTHON));
+
+        mockMvc.perform(get("/languages"))
+               .andExpect(status().isOk())
+               .andExpect(content().contentType(JsonApiDocument.MEDIA_TYPE))
+               .andExpect(jsonPath("$.data").isArray())
+               .andExpect(jsonPath("$.data.length()", is(3)))
+               .andExpect(jsonPath("$.data[*].type", everyItem(is("language"))))
+               .andExpect(jsonPath("$.data[*].attributes.name").exists())
+               .andExpect(jsonPath("$.data[*].links.self").exists());
+    }
+}

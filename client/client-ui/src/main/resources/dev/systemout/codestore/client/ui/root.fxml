@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cloud.codestore.client.ui.RootController"
+      fx:id="root" stylesheets="@global.css,@root.css,@separator/separator.css" styleClass="primaryBackground">
+    <fx:include source="header/header.fxml"/>
+    <SplitPane dividerPositions="0.4" VBox.vgrow="ALWAYS">
+        <AnchorPane styleClass="secondaryBackground,primaryPadding">
+            <fx:include source="./selection/selection.fxml" fx:id="selection" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0"/>
+        </AnchorPane>
+        <AnchorPane styleClass="secondaryBackground,primaryPadding">
+            <fx:include source="./snippet/snippet.fxml" fx:id="snippet" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0"/>
+        </AnchorPane>
+    </SplitPane>
+    <fx:include source="footer/footer.fxml"/>
+</VBox>
