@@ -1,6 +1,6 @@
 # {CodeStore} 2.0
 
-This is the open source reimplementation of the [{CodeStore}](https://codestore.cloud) desktop application.
+This is the open source reimplementation of the [{CodeStore}](https://systemout.dev/projects/#CodeStore) desktop application.
 
 **This project is in a very early state of the development. It does not provide all functionalities yet.*
 
@@ -44,18 +44,18 @@ Both modules are in turn separated into multiple modules, each serving its own p
 desktop-app
 |
 |-- client
-|   |-- client-useCases      -> abstract application logic
-|   |-- client-ui            -> JavaFX based UI
-|   |-- client-repositories  -> access file system and Core API
-|   `-- client-application   -> main module and dependency injection
+|   |-- useCases         -> abstract application logic
+|   |-- ui               -> JavaFX based UI
+|   |-- repositories     -> access file system and Core API
+|   `-- application      -> main module and dependency injection
 |
 |-- core
-|   |-- useCases             -> abstract application logic
-|   |-- api                  -> REST API
-|   |-- repositories         -> access file system and public server
-|   `-- application          -> main module and dependency injection
+|   |-- useCases         -> abstract application logic
+|   |-- api              -> REST API
+|   |-- repositories     -> access file system and public server
+|   `-- application      -> main module and dependency injection
 |
-`-- bundle                   -> application bundle build scripts
+`-- bundle               -> application bundle build scripts
 ```
 
 ## Starting the Application
