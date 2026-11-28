@@ -47,10 +47,11 @@ public class SnippetCode implements SnippetForm {
 
     @FXML
     private void initialize() {
-        languageSelection.managedProperty().bind(languageSelection.visibleProperty());
         languageQuickfilter.managedProperty().bind(languageQuickfilter.visibleProperty());
+        languageSelection.managedProperty().bind(languageSelection.visibleProperty());
         languageSelection.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             languageQuickfilter.setText(newValue == null ? "" : newValue.toString());
+            editor.setLanguage(newValue);
         });
 
         long startTime = System.currentTimeMillis();
@@ -121,6 +122,8 @@ public class SnippetCode implements SnippetForm {
 
         void setContent(Snippet snippet);
 
+        void setLanguage(Language language);
+
         void loadingFinished();
     }
 
@@ -147,6 +150,9 @@ public class SnippetCode implements SnippetForm {
         public void setContent(Snippet snippet) {
             this.snippet = snippet;
         }
+
+        @Override
+        public void setLanguage(Language language) {}
 
         @Override
         public void loadingFinished() {
@@ -178,8 +184,7 @@ public class SnippetCode implements SnippetForm {
 
         @Override
         public void setContent(Snippet snippet) {
-            String languageId = snippet.getLanguage() == null ? "" : snippet.getLanguage().id();
-            browser.getEngine().executeScript("editor.setLanguage(\"" + languageId + "\");");
+            setLanguage(snippet.getLanguage());
 
             String content = snippet.getCode() == null ? "" : snippet.getCode();
             content = escapeBackslashes(content);
@@ -188,6 +193,12 @@ public class SnippetCode implements SnippetForm {
             content = removeCarriageReturns(content);
 
             browser.getEngine().executeScript("editor.setContent(\"" + content + "\");");
+        }
+
+        @Override
+        public void setLanguage(@Nullable Language language) {
+            String languageId = language == null ? "0" : language.id();
+            browser.getEngine().executeScript("editor.setLanguage(\"" + languageId + "\");");
         }
 
         private String escapeBackslashes(String content) {
