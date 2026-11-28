@@ -35,7 +35,8 @@ public enum Language {
     DOCKERFILE(28, "Dockerfile"),
     BATCH(29, "Batch Script"),
     TYPESCRIPT(30, "TypeScript"),
-    KOTLIN(31, "Kotlin");
+    KOTLIN(31, "Kotlin"),
+    RUST(32, "Rust");
 
     private final int id;
     private final String name;

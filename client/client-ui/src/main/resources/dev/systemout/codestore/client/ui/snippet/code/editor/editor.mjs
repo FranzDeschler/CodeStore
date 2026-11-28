@@ -30,6 +30,9 @@ import {python} from "@codemirror/lang-python";
 import {xml} from "@codemirror/lang-xml";
 import {sql} from "@codemirror/lang-sql";
 import {yaml} from "@codemirror/lang-yaml";
+import {rust} from "@codemirror/lang-rust";
+import {latex} from 'codemirror-lang-latex';
+import {csharp} from "@replit/codemirror-lang-csharp";
 
 const language = new Compartment();
 const readonly = new Compartment();
@@ -77,16 +80,16 @@ window.editor = {
     setLanguage: function(languageId) {
         const lang = function() {
             switch(languageId) {
-                // case "0":
-                //     return text();
-                // case "1":
-                //     return c();
+                case "0":
+                    return [];
+                case "1":
+                    return cpp();
                 // case "2":
                 //     return objectivec();
                 case "3":
                     return cpp();
-                // case "4":
-                //     return csharp();
+                case "4":
+                    return csharp();
                 // case "5":
                 //     return cobol();
                 // case "6":
@@ -105,8 +108,8 @@ window.editor = {
                 //     return scala();
                 // case "13":
                 //     return lua();
-                // case "14":
-                //     return latex();
+                case "14":
+                    return latex();
                 // case "15":
                 //     return lisp();
                 // case "16":
@@ -141,6 +144,8 @@ window.editor = {
                     return javascript({typescript: true});
                 // case "31":
                 //     return kotlin();
+                case "32":
+                     return rust();
                 default:
                     return [];
             }
