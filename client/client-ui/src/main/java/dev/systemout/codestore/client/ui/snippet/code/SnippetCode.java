@@ -1,14 +1,14 @@
 package dev.systemout.codestore.client.ui.snippet.code;
 
-import cloud.codestore.client.ui.ApplicationReadyEvent;
-import cloud.codestore.client.ui.QuickFilterEvent;
-import cloud.codestore.client.ui.snippet.SnippetForm;
 import com.google.common.eventbus.EventBus;
 import com.google.common.eventbus.Subscribe;
 import dev.systemout.codestore.client.Injectable;
 import dev.systemout.codestore.client.Language;
 import dev.systemout.codestore.client.Snippet;
 import dev.systemout.codestore.client.SnippetBuilder;
+import dev.systemout.codestore.client.ui.ApplicationReadyEvent;
+import dev.systemout.codestore.client.ui.QuickFilterEvent;
+import dev.systemout.codestore.client.ui.snippet.SnippetForm;
 import dev.systemout.codestore.client.usecases.readlanguages.ReadLanguagesUseCase;
 import javafx.concurrent.Worker;
 import javafx.fxml.FXML;

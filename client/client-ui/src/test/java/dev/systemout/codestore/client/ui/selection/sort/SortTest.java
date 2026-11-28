@@ -14,6 +14,7 @@ import org.testfx.framework.junit5.Start;
 
 import java.util.stream.Stream;
 
+import static dev.systemout.codestore.client.usecases.listsnippets.SortProperties.SnippetProperty.*;
 import static org.testfx.assertions.api.Assertions.assertThat;
 
 @DisplayName("The sort controller")

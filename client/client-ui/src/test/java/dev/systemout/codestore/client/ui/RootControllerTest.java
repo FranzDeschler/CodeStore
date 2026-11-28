@@ -1,8 +1,8 @@
 package dev.systemout.codestore.client.ui;
 
-import cloud.codestore.client.ui.snippet.SnippetController;
 import com.google.common.eventbus.EventBus;
 import dev.systemout.codestore.client.ui.selection.SelectionController;
+import dev.systemout.codestore.client.ui.snippet.SnippetController;
 import javafx.scene.layout.Pane;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

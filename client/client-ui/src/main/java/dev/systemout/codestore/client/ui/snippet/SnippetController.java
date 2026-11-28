@@ -1,12 +1,12 @@
 package dev.systemout.codestore.client.ui.snippet;
 
-import cloud.codestore.client.ui.ChangeSnippetsEvent;
-import cloud.codestore.client.ui.SnippetsChangedEvent;
-import cloud.codestore.client.ui.snippet.footer.ControlEvent;
 import dev.systemout.codestore.client.Injectable;
 import dev.systemout.codestore.client.Snippet;
 import dev.systemout.codestore.client.SnippetBuilder;
+import dev.systemout.codestore.client.ui.ChangeSnippetsEvent;
+import dev.systemout.codestore.client.ui.SnippetsChangedEvent;
 import dev.systemout.codestore.client.ui.selection.history.History;
+import dev.systemout.codestore.client.ui.snippet.footer.ControlEvent;
 import dev.systemout.codestore.client.usecases.createsnippet.CreateSnippetUseCase;
 import dev.systemout.codestore.client.usecases.createsnippet.NewSnippetDto;
 import dev.systemout.codestore.client.usecases.deletesnippet.DeleteSnippetUseCase;

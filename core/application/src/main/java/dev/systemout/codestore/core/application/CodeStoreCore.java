@@ -14,7 +14,7 @@ import java.awt.*;
  */
 @SpringBootApplication
 @ComponentScan(
-        basePackages = "cloud.codestore.core",
+        basePackages = "dev.systemout.codestore.core",
         includeFilters = @ComponentScan.Filter(
                 type = FilterType.ANNOTATION,
                 classes = {Injectable.class}

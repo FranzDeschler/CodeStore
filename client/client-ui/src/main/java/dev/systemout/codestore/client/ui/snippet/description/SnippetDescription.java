@@ -1,9 +1,9 @@
 package dev.systemout.codestore.client.ui.snippet.description;
 
-import cloud.codestore.client.ui.snippet.SnippetForm;
 import dev.systemout.codestore.client.Injectable;
 import dev.systemout.codestore.client.Snippet;
 import dev.systemout.codestore.client.SnippetBuilder;
+import dev.systemout.codestore.client.ui.snippet.SnippetForm;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextArea;
 

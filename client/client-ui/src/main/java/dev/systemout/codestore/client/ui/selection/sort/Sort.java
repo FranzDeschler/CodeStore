@@ -1,7 +1,7 @@
 package dev.systemout.codestore.client.ui.selection.sort;
 
-import cloud.codestore.client.ui.UiMessages;
 import dev.systemout.codestore.client.Injectable;
+import dev.systemout.codestore.client.ui.UiMessages;
 import dev.systemout.codestore.client.usecases.listsnippets.SortProperties;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;

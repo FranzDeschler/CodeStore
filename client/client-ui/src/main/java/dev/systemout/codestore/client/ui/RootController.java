@@ -1,10 +1,10 @@
 package dev.systemout.codestore.client.ui;
 
-import cloud.codestore.client.ui.snippet.SnippetController;
 import com.google.common.eventbus.EventBus;
 import com.google.common.eventbus.Subscribe;
 import dev.systemout.codestore.client.Injectable;
 import dev.systemout.codestore.client.ui.selection.SelectionController;
+import dev.systemout.codestore.client.ui.snippet.SnippetController;
 import javafx.fxml.FXML;
 import javafx.scene.layout.Pane;
 

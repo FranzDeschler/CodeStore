@@ -4,7 +4,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.*?>
 <StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-           fx:controller="cloud.codestore.client.ui.snippet.SnippetController"
+           fx:controller="dev.systemout.codestore.client.ui.snippet.SnippetController"
            stylesheets="@snippet.css">
 
     <GridPane fx:id="snippetPane" styleClass="grid-pane,primarySpacing">

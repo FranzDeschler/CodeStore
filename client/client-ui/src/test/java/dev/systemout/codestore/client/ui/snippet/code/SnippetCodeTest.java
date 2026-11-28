@@ -1,12 +1,12 @@
 package dev.systemout.codestore.client.ui.snippet.code;
 
-import cloud.codestore.client.ui.ApplicationReadyEvent;
-import cloud.codestore.client.ui.QuickFilterEvent;
 import com.google.common.eventbus.EventBus;
 import dev.systemout.codestore.client.Language;
 import dev.systemout.codestore.client.Snippet;
 import dev.systemout.codestore.client.SnippetBuilder;
 import dev.systemout.codestore.client.ui.AbstractUiTest;
+import dev.systemout.codestore.client.ui.ApplicationReadyEvent;
+import dev.systemout.codestore.client.ui.QuickFilterEvent;
 import dev.systemout.codestore.client.usecases.readlanguages.ReadLanguagesUseCase;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;

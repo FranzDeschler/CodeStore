@@ -1,7 +1,7 @@
 import nodeResolve from "@rollup/plugin-node-resolve";
 import terser from '@rollup/plugin-terser';
 
-const PATH = "src/main/resources/cloud/codestore/client/ui/snippet/code/editor/";
+const PATH = "src/main/resources/dev/systemout/codestore/client/ui/snippet/code/editor/";
 
 export default {
     input: PATH + "editor.mjs",

@@ -1,11 +1,11 @@
 package dev.systemout.codestore.client.application;
 
-import cloud.codestore.client.ui.ApplicationReadyEvent;
-import cloud.codestore.client.ui.FXMLLoaderFactory;
-import cloud.codestore.client.ui.FxApplication;
 import com.google.common.eventbus.EventBus;
 import dev.systemout.codestore.client.Injectable;
 import dev.systemout.codestore.client.repositories.HttpClient;
+import dev.systemout.codestore.client.ui.ApplicationReadyEvent;
+import dev.systemout.codestore.client.ui.FXMLLoaderFactory;
+import dev.systemout.codestore.client.ui.FxApplication;
 import javafx.application.Application;
 import javafx.application.Platform;
 import org.apache.logging.log4j.LogManager;
@@ -24,7 +24,7 @@ import java.util.concurrent.CompletableFuture;
  */
 @Configuration
 @ComponentScan(
-        basePackages = "cloud.codestore.client",
+        basePackages = "dev.systemout.codestore.client",
         includeFilters = @ComponentScan.Filter(
                 type = FilterType.ANNOTATION,
                 classes = {Injectable.class}

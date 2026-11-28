@@ -36,7 +36,7 @@ class RootResource extends ResourceObject {
 
     @JsonGetter("documentation")
     String getDocumentationUrl() {
-        return "https://codestore.cloud/api-documentation";
+        return "https://systemout.dev/api-documentation";
     }
 
     @JsonGetter("snippets")

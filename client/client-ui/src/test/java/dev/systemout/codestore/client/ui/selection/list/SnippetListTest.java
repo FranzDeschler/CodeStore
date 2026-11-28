@@ -1,8 +1,8 @@
 package dev.systemout.codestore.client.ui.selection.list;
 
-import cloud.codestore.client.ui.ChangeSnippetsEvent;
 import dev.systemout.codestore.client.Permission;
 import dev.systemout.codestore.client.ui.AbstractUiTest;
+import dev.systemout.codestore.client.ui.ChangeSnippetsEvent;
 import dev.systemout.codestore.client.usecases.listsnippets.ReadSnippetsUseCase;
 import dev.systemout.codestore.client.usecases.listsnippets.SnippetListItem;
 import dev.systemout.codestore.client.usecases.listsnippets.SnippetPage;

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import dev.systemout.codestore.client.ui.Icon?>
+<?import dev.systemout.codestore.client.ui.IconButton?>
 <?import dev.systemout.codestore.client.ui.separator.Separator?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.TextField?>

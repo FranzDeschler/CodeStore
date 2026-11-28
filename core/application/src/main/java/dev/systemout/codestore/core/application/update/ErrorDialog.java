@@ -58,7 +58,7 @@ public class ErrorDialog {
     private void visitHomepage() {
         try {
             Desktop desktop = Desktop.getDesktop();
-            desktop.browse(URI.create("https://codestore.cloud"));
+            desktop.browse(URI.create("https://systemout.dev"));
         } catch (IOException ioException) {
             LOGGER.error("Failed to open link to homepage.", ioException);
         }

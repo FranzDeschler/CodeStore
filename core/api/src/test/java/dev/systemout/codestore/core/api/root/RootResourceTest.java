@@ -36,7 +36,7 @@ class RootResourceTest extends AbstractControllerTest {
                              "name" : "{CodeStore} Core",
                              "apiVersion" : "1.0",
                              "apiVersionHeader" : "X-API-Version",
-                             "documentation" : "https://codestore.cloud/api-documentation"
+                             "documentation" : "https://systemout.dev/api-documentation"
                            },
                            "relationships": {
                              "languages": {

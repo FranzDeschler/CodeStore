@@ -1,7 +1,7 @@
 package dev.systemout.codestore.client.ui.selection;
 
-import cloud.codestore.client.ui.QuickFilterEvent;
 import dev.systemout.codestore.client.Injectable;
+import dev.systemout.codestore.client.ui.QuickFilterEvent;
 import dev.systemout.codestore.client.ui.selection.filter.Filter;
 import dev.systemout.codestore.client.ui.selection.list.SnippetList;
 import dev.systemout.codestore.client.ui.selection.search.FullTextSearch;

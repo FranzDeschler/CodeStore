@@ -6,7 +6,7 @@
 #define MyAppName "{{CodeStore}"
 #define MyAppVersion "2.0"
 #define MyAppPublisher "Franz Deschler"
-#define MyAppURL "https://codestore.cloud"
+#define MyAppURL "https://systemout.dev"
 #define MyAppExeName "CodeStore.cmd"
 
 [Setup]

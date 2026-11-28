@@ -24,6 +24,6 @@
 
         <!-- Don't change the log level. -->
         <!-- The BufferedRequestAppender dynamically logs debug statements in case of an error.-->
-        <Logger name="cloud.codestore" level="debug" />
+        <Logger name="dev.systemout" level="debug" />
     </Loggers>
 </Configuration>

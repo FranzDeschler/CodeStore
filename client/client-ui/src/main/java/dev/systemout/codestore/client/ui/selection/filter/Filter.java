@@ -1,12 +1,12 @@
 package dev.systemout.codestore.client.ui.selection.filter;
 
-import cloud.codestore.client.ui.ApplicationReadyEvent;
-import cloud.codestore.client.ui.QuickFilterEvent;
-import cloud.codestore.client.ui.UiMessages;
 import com.google.common.eventbus.EventBus;
 import com.google.common.eventbus.Subscribe;
 import dev.systemout.codestore.client.Injectable;
 import dev.systemout.codestore.client.Language;
+import dev.systemout.codestore.client.ui.ApplicationReadyEvent;
+import dev.systemout.codestore.client.ui.QuickFilterEvent;
+import dev.systemout.codestore.client.ui.UiMessages;
 import dev.systemout.codestore.client.usecases.listsnippets.FilterProperties;
 import dev.systemout.codestore.client.usecases.readlanguages.ReadLanguagesUseCase;
 import javafx.beans.property.ObjectProperty;

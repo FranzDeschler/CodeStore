@@ -1,10 +1,10 @@
 package dev.systemout.codestore.client.ui.snippet.footer;
 
-import cloud.codestore.client.ui.ChangeSnippetsEvent;
-import cloud.codestore.client.ui.snippet.SnippetForm;
 import dev.systemout.codestore.client.Injectable;
 import dev.systemout.codestore.client.Permission;
 import dev.systemout.codestore.client.Snippet;
+import dev.systemout.codestore.client.ui.ChangeSnippetsEvent;
+import dev.systemout.codestore.client.ui.snippet.SnippetForm;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.input.KeyCode;

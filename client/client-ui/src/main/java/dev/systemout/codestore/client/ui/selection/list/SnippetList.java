@@ -1,8 +1,8 @@
 package dev.systemout.codestore.client.ui.selection.list;
 
-import cloud.codestore.client.ui.ChangeSnippetsEvent;
 import dev.systemout.codestore.client.Injectable;
 import dev.systemout.codestore.client.Permission;
+import dev.systemout.codestore.client.ui.ChangeSnippetsEvent;
 import dev.systemout.codestore.client.usecases.listsnippets.*;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;

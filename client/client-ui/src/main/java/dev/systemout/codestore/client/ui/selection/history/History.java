@@ -1,7 +1,7 @@
 package dev.systemout.codestore.client.ui.selection.history;
 
-import cloud.codestore.client.ui.snippet.SnippetForm;
 import dev.systemout.codestore.client.Injectable;
+import dev.systemout.codestore.client.ui.snippet.SnippetForm;
 import javafx.beans.property.StringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

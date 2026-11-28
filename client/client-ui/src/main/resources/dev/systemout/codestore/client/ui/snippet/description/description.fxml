@@ -2,7 +2,7 @@
 
 <?import javafx.scene.control.TextArea?>
 <TextArea xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-          fx:controller="cloud.codestore.client.ui.snippet.description.SnippetDescription"
+          fx:controller="dev.systemout.codestore.client.ui.snippet.description.SnippetDescription"
           fx:id="snippetDescription" stylesheets="@description.css"
           wrapText="true" promptText="%snippet.description.placeholder">
 </TextArea>

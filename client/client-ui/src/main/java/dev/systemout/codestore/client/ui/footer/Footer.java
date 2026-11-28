@@ -1,7 +1,7 @@
 package dev.systemout.codestore.client.ui.footer;
 
-import cloud.codestore.client.ui.DefaultBrowser;
 import dev.systemout.codestore.client.Injectable;
+import dev.systemout.codestore.client.ui.DefaultBrowser;
 import javafx.fxml.FXML;
 
 /**
@@ -14,7 +14,7 @@ public class Footer {
      */
     @FXML
     public void showImprint() {
-        DefaultBrowser.visit("https://codestore.cloud/imprint");
+        DefaultBrowser.visit("https://systemout.dev/imprint");
     }
 
     /**
@@ -22,6 +22,6 @@ public class Footer {
      */
     @FXML
     public void showPrivacy() {
-        DefaultBrowser.visit("https://codestore.cloud/privacy");
+        DefaultBrowser.visit("https://systemout.dev/privacy");
     }
 }

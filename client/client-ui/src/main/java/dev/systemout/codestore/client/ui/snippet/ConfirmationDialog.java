@@ -1,7 +1,7 @@
 package dev.systemout.codestore.client.ui.snippet;
 
-import cloud.codestore.client.ui.FXMLLoaderFactory;
-import cloud.codestore.client.ui.UiMessages;
+import dev.systemout.codestore.client.ui.FXMLLoaderFactory;
+import dev.systemout.codestore.client.ui.UiMessages;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;

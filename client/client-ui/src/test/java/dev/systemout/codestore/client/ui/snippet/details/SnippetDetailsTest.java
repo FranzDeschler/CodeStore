@@ -1,9 +1,9 @@
 package dev.systemout.codestore.client.ui.snippet.details;
 
-import cloud.codestore.client.ui.QuickFilterEvent;
 import dev.systemout.codestore.client.Snippet;
 import dev.systemout.codestore.client.SnippetBuilder;
 import dev.systemout.codestore.client.ui.AbstractUiTest;
+import dev.systemout.codestore.client.ui.QuickFilterEvent;
 import javafx.collections.ObservableList;
 import javafx.scene.Node;
 import javafx.scene.control.Label;

@@ -1,6 +1,6 @@
 {
     "scripts": {
-        "compile-css": "sass src/main/resources/dev/systemout/codestore/client/ui/:src/main/resources/cloud/codestore/client/ui/ --no-source-map",
+        "compile-css": "sass src/main/resources/dev/systemout/codestore/client/ui/:src/main/resources/dev/systemout/codestore/client/ui/ --no-source-map",
         "bundle-editor": "rollup -c editor.config.mjs"
     },
     "dependencies": {

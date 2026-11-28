@@ -1,20 +1,20 @@
 package dev.systemout.codestore.client.ui.snippet;
 
-import cloud.codestore.client.ui.ChangeSnippetsEvent;
-import cloud.codestore.client.ui.SnippetsChangedEvent;
-import cloud.codestore.client.ui.snippet.code.SnippetCode;
-import cloud.codestore.client.ui.snippet.description.SnippetDescription;
-import cloud.codestore.client.ui.snippet.footer.ControlEvent;
-import cloud.codestore.client.ui.snippet.footer.SnippetFooter;
-import cloud.codestore.client.ui.snippet.title.SnippetTitle;
 import dev.systemout.codestore.client.Language;
 import dev.systemout.codestore.client.Permission;
 import dev.systemout.codestore.client.Snippet;
 import dev.systemout.codestore.client.SnippetBuilder;
 import dev.systemout.codestore.client.ui.AbstractUiTest;
+import dev.systemout.codestore.client.ui.ChangeSnippetsEvent;
 import dev.systemout.codestore.client.ui.JavaFxInitializationExtension;
+import dev.systemout.codestore.client.ui.SnippetsChangedEvent;
 import dev.systemout.codestore.client.ui.selection.history.History;
+import dev.systemout.codestore.client.ui.snippet.code.SnippetCode;
+import dev.systemout.codestore.client.ui.snippet.description.SnippetDescription;
 import dev.systemout.codestore.client.ui.snippet.details.SnippetDetails;
+import dev.systemout.codestore.client.ui.snippet.footer.ControlEvent;
+import dev.systemout.codestore.client.ui.snippet.footer.SnippetFooter;
+import dev.systemout.codestore.client.ui.snippet.title.SnippetTitle;
 import dev.systemout.codestore.client.usecases.createsnippet.CreateSnippetUseCase;
 import dev.systemout.codestore.client.usecases.createsnippet.NewSnippetDto;
 import dev.systemout.codestore.client.usecases.deletesnippet.DeleteSnippetUseCase;
