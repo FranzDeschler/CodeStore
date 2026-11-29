@@ -13,6 +13,7 @@ import {
     defaultHighlightStyle,
     indentOnInput,
     indentUnit,
+    StreamLanguage,
     syntaxHighlighting
 } from "@codemirror/language";
 import {defaultKeymap, history, historyKeymap, indentWithTab} from "@codemirror/commands";
@@ -33,6 +34,19 @@ import {yaml} from "@codemirror/lang-yaml";
 import {rust} from "@codemirror/lang-rust";
 import {latex} from 'codemirror-lang-latex';
 import {csharp} from "@replit/codemirror-lang-csharp";
+import {shell} from "@codemirror/legacy-modes/mode/shell"
+import {dockerFile} from "@codemirror/legacy-modes/mode/dockerfile"
+import {kotlin, objectiveC, scala} from "@codemirror/legacy-modes/mode/clike"
+import {octave} from "@codemirror/legacy-modes/mode/octave"
+import {mathematica} from "@codemirror/legacy-modes/mode/mathematica"
+import {ruby} from "@codemirror/legacy-modes/mode/ruby"
+import {perl} from "@codemirror/legacy-modes/mode/perl"
+import {groovy} from "@codemirror/legacy-modes/mode/groovy"
+import {commonLisp} from "@codemirror/legacy-modes/mode/commonlisp"
+import {lua} from "@codemirror/legacy-modes/mode/lua"
+import {cobol} from "@codemirror/legacy-modes/mode/cobol"
+import {fortran} from "@codemirror/legacy-modes/mode/fortran"
+import {swift} from "@codemirror/legacy-modes/mode/swift"
 
 const language = new Compartment();
 const readonly = new Compartment();
@@ -84,16 +98,16 @@ window.editor = {
                     return [];
                 case "1":
                     return cpp();
-                // case "2":
-                //     return objectivec();
+                case "2":
+                    return StreamLanguage.define(objectiveC);
                 case "3":
                     return cpp();
                 case "4":
                     return csharp();
-                // case "5":
-                //     return cobol();
-                // case "6":
-                //     return fortran();
+                case "5":
+                    return StreamLanguage.define(cobol);
+                case "6":
+                    return StreamLanguage.define(fortran);
                 case "7":
                     return html();
                 case "8":
@@ -104,46 +118,46 @@ window.editor = {
                     return java();
                 case "11":
                     return sql();
-                // case "12":
-                //     return scala();
-                // case "13":
-                //     return lua();
+                case "12":
+                    return StreamLanguage.define(scala);
+                case "13":
+                    return StreamLanguage.define(lua);
                 case "14":
                     return latex();
-                // case "15":
-                //     return lisp();
-                // case "16":
-                //     return groovy();
-                // case "17":
-                //     return perl();
+                case "15":
+                    return StreamLanguage.define(commonLisp);
+                case "16":
+                    return StreamLanguage.define(groovy);
+                case "17":
+                    return StreamLanguage.define(perl);
                 case "18":
                     return python();
                 case "19":
                     return php();
-                // case "20":
-                //     return ruby();
+                case "20":
+                    return StreamLanguage.define(ruby);
                 case "21":
                     return yaml();
                 case "22":
                     return xml();
-                // case "23":
-                //     return matlab();
-                // case "24":
-                //     return mathematica();
-                // case "25":
-                //     return swift();
+                case "23":
+                    return StreamLanguage.define(octave);
+                case "24":
+                    return StreamLanguage.define(mathematica);
+                case "25":
+                    return StreamLanguage.define(swift);
                 case "26":
                     return go();
-                // case "27":
-                //     return shell();
-                // case "28":
-                //     return dockerfile();
+                case "27":
+                    return StreamLanguage.define(shell);
+                case "28":
+                    return StreamLanguage.define(dockerFile);
                 // case "29":
                 //     return batch();
                 case "30":
                     return javascript({typescript: true});
-                // case "31":
-                //     return kotlin();
+                case "31":
+                    return StreamLanguage.define(kotlin);
                 case "32":
                      return rust();
                 default:
