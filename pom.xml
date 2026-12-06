@@ -13,8 +13,8 @@
     <description>The {CodeStore} desktop application.</description>
 
     <modules>
-        <module>core</module>
-        <module>client</module>
+        <module>codestore-core</module>
+        <module>codestore-client</module>
         <module>bundle</module>
     </modules>
 

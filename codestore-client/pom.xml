@@ -9,14 +9,14 @@
         <version>2.0.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>client</artifactId>
+    <artifactId>codestore-client</artifactId>
     <packaging>pom</packaging>
 
     <modules>
-        <module>client-useCases</module>
-        <module>client-repositories</module>
-        <module>client-ui</module>
-        <module>client-application</module>
+        <module>codestore-client-useCases</module>
+        <module>codestore-client-repositories</module>
+        <module>codestore-client-ui</module>
+        <module>codestore-client-application</module>
     </modules>
 
     <properties>

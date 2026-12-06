@@ -10,14 +10,14 @@
         <version>2.0.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>core</artifactId>
+    <artifactId>codestore-core</artifactId>
     <packaging>pom</packaging>
 
     <modules>
-        <module>application</module>
-        <module>api</module>
-        <module>useCases</module>
-        <module>repositories</module>
+        <module>codestore-core-application</module>
+        <module>codestore-core-api</module>
+        <module>codestore-core-useCases</module>
+        <module>codestore-core-repositories</module>
     </modules>
 
     <properties>

@@ -20,12 +20,12 @@
         <!-- Required to enforce build order -->
         <dependency>
             <groupId>dev.systemout</groupId>
-            <artifactId>client-application</artifactId>
+            <artifactId>codestore-client-application</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>dev.systemout</groupId>
-            <artifactId>application</artifactId>
+            <artifactId>codestore-core-application</artifactId>
             <version>${project.version}</version>
         </dependency>
     </dependencies>
