@@ -18,12 +18,6 @@
             <groupId>dev.systemout</groupId>
             <artifactId>codestore-core-useCases</artifactId>
             <version>${project.version}</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>com.fasterxml.jackson.core</groupId>
-                    <artifactId>jackson-databind</artifactId>
-                </exclusion>
-            </exclusions>
         </dependency>
 
         <!-- JSON:API -->
